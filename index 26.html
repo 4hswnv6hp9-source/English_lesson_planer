@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI English Lesson Planner</title>
+<meta name="description" content="A teacher-support prototype for planning English lessons for young beginner learners (ages 7–12, A1–A2): a lesson-plan demo, a library of 15 reusable prompts and the project report.">
+<style>
+:root{--ink:#1d2a26;--mut:#5d6b66;--line:#d9e0dc;--bg:#f6f8f7;--g:#1f5c4a;--gl:#e3efe9;--hl:#f6d860;--w:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--g)}
+header{background:var(--g);color:#fff;padding:28px 20px 0}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:0 0 6px}
+header h1 mark{background:var(--hl);color:var(--ink);padding:0 .2em}
+header p{margin:0 0 18px;max-width:680px;color:#dcebe5}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:#2c6e5a;color:#fff;padding:11px 18px;border-radius:10px 10px 0 0;font:inherit;font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--g)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+main{padding:28px 20px 10px}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.card{background:var(--w);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2,.card h3{margin-top:0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #c4cfca;border-radius:8px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--g);color:#fff}
+.btn.alt{background:var(--gl);color:var(--g)}
+.full{width:100%;margin-top:16px}
+.hint,.meta{font-size:13px;color:var(--mut)}
+.obj{background:var(--gl);padding:12px 14px;border-radius:8px;border-left:4px solid var(--g)}
+.stage{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.stage b.t{display:flex;justify-content:space-between;color:var(--g)}
+.stage p{margin:4px 0;font-size:14px}
+.res ul{font-size:14px;margin:4px 0 12px}
+.res h3{font-size:17px;margin:18px 0 4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.empty{padding:50px 10px;text-align:center;color:var(--mut)}
+.msg{font-size:13px;color:var(--g);min-height:20px;margin-top:6px}
+.fill{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:16px}
+.lib h3{font-size:17px;margin:0 0 2px}
+.lib .p{font-size:13px;color:var(--mut);margin:0 0 8px}
+.lib dl{margin:0;font-size:13.5px}.lib dt{font-weight:700;margin-top:6px}.lib dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--gl);color:var(--g)}
+.tw{overflow-x:auto}
+.rep h2{margin-top:28px}.rep p,.rep li{max-width:75ch}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--g)}
+footer{padding:20px 20px 40px;font-size:13px;color:var(--mut)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+@media print{header,footer,.card.form,.acts,.intro{display:none!important}.grid{display:block}.card{border:0}}
+</style></head><body>
+<header><div class="wrap">
+<h1>AI English <mark>Lesson</mark> Planner</h1>
+<p>A teacher-support prototype for planning English lessons for children aged 7–12 at A1–A2 level. AI drafts; the teacher checks and decides.</p>
+<nav role="tablist" aria-label="Sections">
+<button role="tab" aria-selected="true" data-t="planner">Lesson planner demo</button>
+<button role="tab" aria-selected="false" data-t="library">Prompt library</button>
+<button role="tab" aria-selected="false" data-t="report">Project report</button>
+</nav></div></header>
+
+<main><div class="wrap">
+
+<section id="planner">
+<div class="grid">
+<form class="card form" id="pf"><h2>Lesson details</h2>
+<p class="hint">This page builds a lesson outline from a built-in template in your browser. It does not call an AI model. Real AI drafts come from the prompts in the Prompt library, used in ChatGPT.</p>
+<label for="topic">Lesson topic</label><input id="topic" value="Present Simple" required>
+<label for="focus">Main focus</label><select id="focus"><option>Grammar</option><option>Vocabulary</option><option>Speaking</option><option>Reading</option><option>Listening</option><option>Writing</option></select>
+<label for="age">Learner age group</label><select id="age"><option>7–12 years</option><option>5–6 years</option><option>13–15 years</option><option>16+ years</option></select>
+<label for="level">English level</label><select id="level"><option>A1–A2 (Beginner)</option><option>A2–B1 (Elementary)</option><option>B1–B2 (Intermediate)</option></select>
+<label for="students">Number of students</label><input id="students" type="number" min="1" max="40" value="10" required>
+<label for="duration">Lesson duration</label><select id="duration"><option value="45">45 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select>
+<label for="objective">Learning objective</label><textarea id="objective" rows="4">By the end of the lesson, students can say and write five affirmative sentences about daily routines, using the correct verb form after he, she and it.</textarea>
+<button class="btn full" type="submit">Generate lesson plan</button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+<div class="card"><h2>Generated lesson</h2>
+<div class="empty" id="empty">Enter your class details, then select “Generate lesson plan”.</div>
+<div class="res" id="res" hidden></div>
+<div class="acts" id="acts" hidden><button class="btn alt" id="pr" type="button">Print / Save as PDF</button><button class="btn alt" id="cp" type="button">Copy lesson text</button></div>
+</div></div></section>
+
+<section id="library" hidden>
+<div class="card form"><h2>15 reusable prompts</h2>
+<p>Each prompt has five parts: role, task, context, output format and control points. Fill in your class details and the prompts update. Paste a prompt into ChatGPT or another AI assistant, replace any [BRACKETED] text, then check the result before you use it.</p>
+<div class="fill">
+<div><label for="lt">Topic</label><input id="lt" value="Present Simple"></div>
+<div><label for="ln">Students</label><input id="ln" value="10"></div>
+<div><label for="la">Age</label><input id="la" value="7–12"></div>
+<div><label for="ll">Level</label><input id="ll" value="A1–A2"></div>
+<div><label for="ld">Minutes</label><input id="ld" value="45"></div>
+</div></div>
+<div class="lib" id="lib"></div></section>
+
+<section id="report" class="rep" hidden>
+<div class="card"><h2 style="margin-top:0">Final project report</h2>
+<p class="meta">Fundamentals of Artificial Intelligence · Individual Capstone Project · Shabnam Qalandarova · Tool: ChatGPT · Version 1.1</p>
+<h2>Summary</h2>
+<p>The AI English Lesson Planner is a prototype that helps English teachers prepare structured lesson drafts for children aged 7–12 at A1–A2 level. The teacher gives the topic, duration, learner profile and objective. ChatGPT drafts a plan using structured prompts, and the teacher reviews, corrects and approves it. AI supports preparation; it does not replace professional judgement.</p>
+<h2>1. Problem</h2>
+<p>Preparing lesson stages, grammar explanations, exercises, activities and homework takes time, especially for young beginners who need clear instructions and accessible language. The project uses AI to produce a first draft so teachers spend less time on repetitive preparation and more on checking quality.</p>
+<h2>2. Workflow</h2>
+<div class="tw"><table><tr><th>Step</th><th>Process</th><th>Who</th><th>Control point</th></tr>
+<tr><td>1. Input</td><td>Enter topic, duration, age, level, class size and objective.</td><td>Teacher</td><td>Requirements are clear and complete.</td></tr>
+<tr><td>2. Generation</td><td>Generate a structured lesson plan.</td><td>AI</td><td>Structure matches the request.</td></tr>
+<tr><td>3. Improvement</td><td>Revise explanations and activities.</td><td>AI + teacher</td><td>Grammar, clarity, age suitability.</td></tr>
+<tr><td>4. Verification</td><td>Check exercises, examples, answer keys and timing on paper.</td><td>Teacher</td><td>Errors, ambiguity, unrealistic timing.</td></tr>
+<tr><td>5. Approval</td><td>Approve or revise the materials.</td><td>Teacher</td><td>Not used until approved.</td></tr></table></div>
+<h2>3. The artifact</h2>
+<p>The prototype uses structured ChatGPT prompts (see the Prompt library) that set a role, task, context, output format and control points. The Lesson planner demo on this site shows the expected shape of the output using a fixed template; it is not connected to an AI model.</p>
+<p>The first test asked for a 45-minute Present Simple lesson for 10 learners aged 7–12 at A1–A2 level. The draft had five stages: warm-up (5 minutes), grammar explanation (10), guided practice (10), interactive activity (10) and assessment and conclusion (10), which total 45 minutes. It included routine questions, sentence completion, a guessing activity, an exit ticket and homework.</p>
+<h2>4. Verification and ethics</h2>
+<p>The draft was reviewed for grammar, timing, age suitability and alignment with the objective. The review found these limitations and led to these changes:</p>
+<div class="tw"><table><tr><th>Limitation</th><th>Why it matters</th><th>Improvement</th></tr>
+<tr><td>The draft taught affirmative, negative and question forms in one 45-minute lesson.</td><td>It can overload beginners.</td><td>Prompt 1 now teaches the affirmative form first; negatives and questions become a follow-up lesson.</td></tr>
+<tr><td>The guessing activity did not frame actions as habits.</td><td>Learners could answer with a different tense (“He is playing football”).</td><td>Use daily-habit contexts, for example “He plays football every day.”</td></tr>
+<tr><td>There were few differentiated tasks.</td><td>Learners work at different speeds and levels.</td><td>Add supported tasks for A1 learners and optional extension tasks for A2 learners (see Prompt 7).</td></tr>
+<tr><td>The class spans ages 7 to 12.</td><td>Seven-year-olds and twelve-year-olds differ in reading, attention span and interests.</td><td>Check activities for both ends of the range, or plan separate groups.</td></tr></table></div>
+<p><b>If an output fails a check,</b> pause approval, find the issue, compare it with reliable teaching materials, correct or regenerate that section, then review it again.</p>
+<p><b>Privacy.</b> The prototype needs only general inputs: age group, level, topic and objective. Do not enter students’ names, addresses, contact details, photographs, academic records or passwords.</p>
+<p><b>Model choice.</b> ChatGPT was chosen because it follows detailed instructions, produces structured content and supports revision. This does not mean it is better than other models.</p>
+<p><b>Prompt evaluation.</b> The library has 15 prompts covering lesson planning, grammar explanation, practice, grammar checking, warm-ups, speaking, level adaptation, vocabulary, quizzes, homework, reading, listening, timing, inclusion and final review. Prompts 1, 3, 4 and 15 are the most useful for repeated work. Prompts 7 and 14 overlap on differentiation and could be merged after more testing.</p>
+<p><b>Testing boundary.</b> The review covered the generated materials only. It was not a classroom trial with children. Supervised classroom testing is needed before claiming the lessons work.</p>
+<h2>5. Lessons learned</h2>
+<p>AI can turn teacher requirements into a useful first draft, but the quality depends on a clear prompt and a careful human review. AI output can look complete and still contain errors. Next steps are more lesson templates, clearer differentiation options and a systematic testing process. The most important skill gained was critical evaluation of AI-generated content.</p>
+<h2>AI declaration</h2>
+<p>ChatGPT helped develop the project concept, generate the Present Simple draft, write the structured prompts, suggest activities and organise documentation. I reviewed the draft for grammar, timing, suitability for young learners, instructions and alignment with the objective, and found that the amount of grammar and the clarity of the guessing activity needed improvement. I did not upload any students’ personal information. I treated all AI output as a draft and remained responsible for it. The lesson has not been tested with children and needs teacher approval before classroom use.</p>
+<h2>Conclusion</h2>
+<p>Structured prompts, human verification and privacy-conscious habits let the prototype support lesson preparation while keeping educational decisions with the teacher.</p>
+</div></section>
+
+</div></main>
+<footer><div class="wrap">AI English Lesson Planner · Individual Capstone Project · Fundamentals of Artificial Intelligence · Project by Shabnam Qalandarova<br>Responsible use: AI-generated lesson materials are drafts. Teachers must review them before classroom use. Never enter students’ personal or sensitive information.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Tabs */
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['planner','library','report'].forEach(id=>$(id).hidden=id!==b.dataset.t);
+}));
+
+/* Planner demo */
+let plain='';
+$('pf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const topic=$('topic').value.trim(),n=+$('students').value,d=+$('duration').value;
+  if(!topic||!(n>=1&&n<=40)){$('msg').textContent='Enter a topic and a class size from 1 to 40.';return}
+  $('msg').textContent='';
+  const ps=/present simple/i.test(topic);
+  let m=[.11,.22,.22,.23].map(x=>Math.round(d*x));m.push(d-m.reduce((a,b)=>a+b,0));
+  const S=ps?[
+   ['Warm-up','Mime routines (get up, eat breakfast, go to school). The class guesses: “You get up!” Say a model: “I get up at seven.”','Watch, guess and repeat the routine words.'],
+   ['Presentation','Show picture cards with three model sentences: “I play football every day.” “She plays football every day.” “He watches TV every evening.” Highlight the -s after he, she and it. Teach affirmative sentences only; keep negatives and questions for the next lesson.','Listen, notice the -s and repeat the sentences.'],
+   ['Guided practice','Choral drill, then a gap-fill with habit contexts, for example “She ___ (play) tennis on Saturdays.” Supported learners use a word bank.','Complete the gaps, then compare answers with a partner.'],
+   ['Communicative activity','Pairs use the frames “I ___ every day. My friend ___ every day.” Learners describe a fictional character or choose a made-up routine, so nobody shares private details. Monitor and note common errors.','Build and say sentences, then share one with the class.'],
+   ['Assessment & closing','Five-item exit ticket: 2 multiple choice, 2 gap-fill, 1 sentence. Recap the -s rule and give homework.','Complete the exit ticket and ask final questions.']
+  ]:[
+   ['Warm-up','Activate prior knowledge with a quick picture, mime or word brainstorm related to '+topic+'.','Answer simple questions and recall familiar words.'],
+   ['Presentation','Introduce '+topic+' with a short explanation, clear model sentences and a visual example. Teach the core form first.','Listen, notice the target language and repeat.'],
+   ['Guided practice','Model examples, then guide the class through short controlled exercises.','Complete examples, then compare answers with a partner.'],
+   ['Communicative activity','Set up a pair or small-group task using the target language. Monitor and support.','Use the target language to complete the task and share one answer.'],
+   ['Assessment & closing','Use a short exit ticket, recap the key point and assign a small follow-up task.','Show what they can do and ask final questions.']];
+  const extra=ps?[
+   ['Supported (A1)','Word bank, picture prompts and sentence frames. Learners complete sentences rather than write them from scratch.'],
+   ['Extension (A2)','Learners write about a fictional character and add always, usually or never.']
+  ]:[
+   ['Supported','Word bank, picture prompts and sentence frames.'],
+   ['Extension','Open-ended sentences or a short paragraph using the same language.']];
+  const hw=ps?'Write five sentences about the daily routine of a fictional character. Do not include personal details.':'Write five original examples using the lesson language. Do not include personal details.';
+  let h=`<h3 style="margin-top:0;font-size:22px">${esc(topic)} lesson plan</h3><div class="meta">${d} minutes · ${n} students · ${esc($('age').value)} · ${esc($('level').value)} · ${esc($('focus').value)}</div><div class="obj"><b>Learning objective</b><br>${esc($('objective').value)}</div>`;
+  let t=`${topic.toUpperCase()} LESSON PLAN\n${d} minutes | ${n} students | ${$('age').value} | ${$('level').value} | ${$('focus').value}\nObjective: ${$('objective').value}\n\n`;
+  S.forEach((s,i)=>{
+    h+=`<div class="stage"><b class="t"><span>${s[0]}</span><span>${m[i]} min</span></b><p><b>Teacher:</b> ${esc(s[1])}</p><p><b>Students:</b> ${esc(s[2])}</p></div>`;
+    t+=`${s[0]} (${m[i]} min)\nTeacher: ${s[1]}\nStudents: ${s[2]}\n\n`;
+  });
+  h+=`<p class="meta">Stage times add up to ${m.reduce((a,b)=>a+b,0)} minutes.</p><h3>Differentiation</h3><ul>${extra.map(x=>`<li><b>${x[0]}:</b> ${esc(x[1])}</li>`).join('')}</ul><h3>Materials</h3><ul><li>Board or screen</li><li>Picture cards and teacher-prepared practice items</li><li>Paper for the exit ticket</li></ul><h3>Assessment</h3><ul><li>Monitor participation in guided and pair practice.</li><li>Check that learners can produce their own correct example.</li><li>Review exit-ticket answers to decide what to reteach.</li></ul><h3>Homework</h3><ul><li>${esc(hw)}</li></ul><h3>Teacher checklist</h3><ul><li>Check grammar and answer keys.</li><li>Confirm the timing is realistic for your class.</li><li>Adapt vocabulary, instructions and challenge level.</li></ul>`;
+  t+=`Differentiation:\n${extra.map(x=>`- ${x[0]}: ${x[1]}`).join('\n')}\nMaterials: board or screen, picture cards, practice items, paper.\nHomework: ${hw}\nTeacher must verify grammar, timing and age suitability.`;
+  $('res').innerHTML=h;$('res').hidden=false;$('empty').hidden=true;$('acts').hidden=false;plain=t;
+});
+$('pr').onclick=()=>window.print();
+$('cp').onclick=()=>{
+  (navigator.clipboard?navigator.clipboard.writeText(plain):Promise.reject()).then(()=>$('msg').textContent='Lesson text copied.').catch(()=>$('msg').textContent='Copy is not available in this browser. Select the text and copy it manually.');
+};
+
+/* Prompt library: [title, purpose, role, task, context, output, controls] */
+const P=[
+['Generate a complete lesson plan','Create the first lesson draft from your requirements.','Act as an experienced English teaching assistant for young learners.','Create a complete {D}-minute lesson plan on {T}.','The class has {X}. The group is mixed-ability. The lesson should be engaging and age-appropriate. Teach only the core form first (for grammar, affirmative sentences). Put negatives, questions and exceptions in a short extension or follow-up.','A table with time, stage, teacher instructions, student activity, materials and assessment. Add a measurable learning objective, examples, supported and extension tasks, homework and a short closing check.','Check that stage times add up to exactly {D} minutes, instructions suit {L} learners and every example is accurate. Flag anything the teacher must verify.'],
+['Explain a grammar point simply','Give a child-friendly explanation of one rule.','Act as a patient English grammar teacher for beginner children.','Explain {T}, starting with the core form only.','Learners are {X}. They know basic verbs and everyday vocabulary but need simple explanations.','Short sections: meaning, form, three model sentences, one simple rule and a three-question understanding check.','Use simple words and little grammar terminology. Check every example. Do not add advanced exceptions.'],
+['Create controlled practice','Exercises that move from recognition to guided production.','Act as an English worksheet designer for young beginners.','Create 10 practice items on {T}.','Learners are {X} and are practising the core form with familiar vocabulary.','4 multiple-choice, 3 gap-fill and 3 sentence-building items, with clear instructions and a separate answer key.','Give each item one clearly correct answer. Use age-appropriate vocabulary. Make sure the key matches the questions.'],
+['Check accuracy','Review AI-generated material for mistakes.','Act as a careful English proofreader and teaching-material reviewer.','Check the text and exercises below for accuracy on {T}.','The materials are for {X}. The teacher needs reliable examples before using them.','A table with: original wording, issue (if any), corrected version and a short explanation. If there is no issue, say so clearly.','Do not invent errors. Check agreement, auxiliaries, verb forms and tense consistency. Mark uncertain cases for human review. Text to review: [PASTE MATERIAL HERE]'],
+['Design a warm-up','A short activity that activates prior knowledge.','Act as a creative young-learner English teacher.','Design a 5-minute warm-up for a {T} lesson.','The class has {X}.','Activity name, objective, materials, step-by-step instructions, sample language and a transition into the lesson.','Use minimal or no equipment. Make sure all {N} learners can take part. Stay within five minutes. Do not ask children to share private information.'],
+['Create a speaking activity','Structured oral practice of the target language.','Act as a communicative English lesson designer.','Create a 10-minute pair-speaking activity on {T}.','The learners are {X}. They may need sentence frames.','Goal, grouping, teacher demonstration, sentence frames, 4 sample questions and a simple feedback method.','Keep questions child-safe and non-intrusive. Make sure learners can answer with the target language. Support learners who need it.'],
+['Adapt for different levels','Differentiate one activity for mixed abilities.','Act as an inclusive English teacher who plans for mixed-ability groups.','Adapt a {T} practice activity into a supported version and an extended version.','The class has {X} with different confidence levels. Learning objective: [PASTE OBJECTIVE HERE]','Two labelled versions. For each: instructions, three example tasks, the expected answer type and a teacher-support tip.','Both versions meet the same objective. The supported version reduces language load without being childish. The extended version adds challenge without unrelated language.'],
+['Build a vocabulary set','Useful words that support the topic.','Act as an English vocabulary teacher for beginner children.','Prepare a set of 10 common words or verbs for a lesson on {T}.','Learners are {X}. Words should be concrete, familiar and useful.','A table with the word, a simple meaning, one short example sentence and an optional picture idea.','Use common words and simple definitions. Check spelling and example grammar. Avoid culturally narrow assumptions about children’s lives.'],
+['Create a quick quiz','Check understanding, with an answer key.','Act as an assessment designer for beginner English learners.','Create a 5-question exit quiz on {T}.','The quiz is for {X} and should take no more than five minutes.','2 multiple-choice, 2 gap-fill and 1 sentence-writing question, then an answer key and a 0–5 scoring guide.','Each item must assess the learning objective. Make answers unambiguous. The quiz must be realistic to finish in five minutes.'],
+['Prepare homework','Short independent practice.','Act as a thoughtful English teacher setting age-appropriate homework.','Prepare a short homework task on {T}.','Learners are {X}. They practised the target language in class.','Clear instructions, one worked example, five practice items, an optional creative extension and an answer key for closed items.','Keep the workload reasonable. Do not require internet access or paid materials. Do not ask for personal or sensitive details.'],
+['Create a reading text','A short passage that reinforces the target language.','Act as an English reading-material writer for young learners.','Write a short text about a fictional child that uses {T}.','The text is for {X}. Use familiar vocabulary and mostly short sentences.','80–100 words, then five comprehension questions and a separate answer key.','Use a fictional character. Keep the text age-appropriate. Check the target language. Every question must be answerable from the text.'],
+['Create a listening script','Teacher-read listening material.','Act as an English listening-material writer for beginner children.','Write a short listening script about a fictional child that supports a {T} lesson.','The script is for {X}.','A 90–120-word script, five listening questions, an answer key and a note on where the teacher may pause.','Use clear, natural sentences and familiar vocabulary. Questions must match the script exactly and need no outside knowledge.'],
+['Check timing and pacing','Spot unrealistic timing or overloaded stages.','Act as an experienced lesson observer and planning reviewer.','Review the lesson stages and judge whether the timing is realistic.','The lesson is {D} minutes for {X}. The topic is {T}.','A table with stage, stated time, likely issue, suggested adjustment and revised total, then a short overall judgement.','Do not change the total duration. Separate definite timing errors from estimates that need teacher judgement. Lesson plan: [PASTE PLAN HERE]'],
+['Review age suitability and inclusion','Check activities are suitable, accessible and respectful.','Act as an inclusive teacher-training reviewer for young English learners.','Review the lesson activities for age suitability, clarity, participation and accessibility.','The group has {X}, with different confidence and learning speeds.','A brief review under four headings (age suitability, language level, participation, inclusion), then up to three practical improvements.','Do not assume anything about learners’ abilities or backgrounds. Flag activities that may exclude students, require personal disclosure or need adaptation. Lesson plan: [PASTE PLAN HERE]'],
+['Final quality review','A last check before the teacher approves the lesson.','Act as a cautious quality-assurance assistant for English teaching materials.','Evaluate the complete {T} lesson plan and list what to correct before classroom use.','The plan is for {X} and lasts {D} minutes. A human teacher must check all AI-generated content.','A checklist covering objective alignment, accuracy, timing, instructions, activity suitability, answer keys, differentiation and privacy. End with: “ready for teacher approval” or “revise before approval”.','Support each finding with a specific example from the plan. Do not claim the lesson has been tested with children. The teacher makes the final decision. Lesson plan: [PASTE PLAN HERE]']
+];
+const L=['Role','Task','Context','Output format','Control points'];
+const fill=s=>s.replace(/\{X\}/g,'{N} learners aged {A} at {L} level').replace(/\{T\}/g,$('lt').value||'[TOPIC]').replace(/\{N\}/g,$('ln').value||'[CLASS SIZE]').replace(/\{A\}/g,$('la').value||'[AGE]').replace(/\{L\}/g,$('ll').value||'[LEVEL]').replace(/\{D\}/g,$('ld').value||'[MINUTES]');
+function renderLib(){
+  $('lib').innerHTML=P.map((p,i)=>`<article class="card"><h3>${i+1}. ${esc(p[0])}</h3><p class="p">${esc(p[1])}</p><dl>${L.map((l,j)=>`<dt>${l}</dt><dd>${esc(fill(p[j+2]))}</dd>`).join('')}</dl><div class="acts"><button class="btn alt" data-i="${i}" type="button">Copy prompt</button></div></article>`).join('');
+}
+$('lib').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  const p=P[b.dataset.i],txt=L.map((l,j)=>`${l}: ${fill(p[j+2])}`).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='Copied'}).catch(()=>{b.textContent='Copy not available'});
+  setTimeout(()=>b.textContent='Copy prompt',1800);
+});
+['lt','ln','la','ll','ld'].forEach(id=>$(id).addEventListener('input',renderLib));
+renderLib();
+</script></body></html>
